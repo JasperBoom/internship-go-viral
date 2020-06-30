@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.*?>
+<?import java.lang.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ToggleGroup?>
+
+<GridPane prefHeight="400.0" prefWidth="550.0" stylesheets="@goViral2.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="PipelineResults.Controller">
+  <columnConstraints>
+      <ColumnConstraints hgrow="SOMETIMES" maxWidth="258.0" minWidth="10.0" prefWidth="217.0" />
+      <ColumnConstraints hgrow="SOMETIMES" maxWidth="272.0" minWidth="10.0" prefWidth="233.0" />
+  </columnConstraints>
+  <rowConstraints>
+      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+  </rowConstraints>
+  <children>
+      <VBox prefHeight="200.0" prefWidth="100.0">
+          <children>
+              <Label text="Load files" textFill="#4390bc">
+                  <font>
+                      <Font name="System Bold" size="18.0" />
+                  </font>
+                  <VBox.margin>
+                      <Insets left="5.0" top="5.0" />
+                  </VBox.margin>
+                  <padding>
+                      <Insets left="10.0" top="5.0" />
+                  </padding>
+              </Label>
+              <HBox prefHeight="100.0" prefWidth="200.0" spacing="15.0">
+                  <children>
+                      <Label fx:id="forReads" text="Forward reads:">
+                          <HBox.margin>
+                              <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                          </HBox.margin>
+                      </Label>
+                      <Button mnemonicParsing="false" onAction="#onReadForward" text="Browse..." />
+                  </children>
+                  <VBox.margin>
+                      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                  </VBox.margin>
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
+              </HBox>
+              <HBox fx:id="revHbox" prefHeight="100.0" prefWidth="200.0" spacing="15.0">
+                  <children>
+                      <Label fx:id="revReads" text="Reverse reads:">
+                          <HBox.margin>
+                              <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                          </HBox.margin>
+                      </Label>
+                      <Button fx:id="revReadBtn" mnemonicParsing="false" onAction="#onReadReverse" onMouseClicked="#onReadReverse" text="Browse..." />
+                  </children>
+                  <VBox.margin>
+                      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                  </VBox.margin>
+              </HBox>
+          </children>
+          <GridPane.margin>
+              <Insets top="10.0" />
+          </GridPane.margin>
+      </VBox>
+      <VBox prefHeight="162.0" prefWidth="233.0" GridPane.columnIndex="1">
+          <children>
+              <Region prefHeight="200.0" prefWidth="200.0">
+                  <VBox.margin>
+                      <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                  </VBox.margin>
+                  <padding>
+                      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                  </padding>
+              </Region>
+              <HBox alignment="TOP_RIGHT" prefHeight="100.0" prefWidth="200.0">
+                  <children>
+                      <TextField fx:id="forwardPath" editable="false" prefHeight="25.0" prefWidth="255.0" promptText="~/path/to/file" />
+                  </children>
+                  <VBox.margin>
+                      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                  </VBox.margin>
+              </HBox>
+              <HBox alignment="TOP_RIGHT" prefHeight="100.0" prefWidth="200.0">
+                  <children>
+                      <TextField fx:id="reversePath" editable="false" prefHeight="25.0" prefWidth="280.0" promptText="~/path/to/file">
+                          <HBox.margin>
+                              <Insets />
+                          </HBox.margin>
+                      </TextField>
+                  </children>
+                  <VBox.margin>
+                      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                  </VBox.margin>
+              </HBox>
+          </children>
+          <GridPane.margin>
+              <Insets top="10.0" />
+          </GridPane.margin>
+      </VBox>
+      <VBox prefHeight="200.0" prefWidth="100.0" GridPane.rowIndex="1">
+          <children>
+              <Label alignment="TOP_CENTER" text="Pipeline options" textFill="#4390bc">
+                  <font>
+                      <Font name="System Bold" size="18.0" />
+                  </font>
+                  <VBox.margin>
+                      <Insets left="5.0" top="5.0" />
+                  </VBox.margin>
+                  <padding>
+                      <Insets left="10.0" top="5.0" />
+                  </padding>
+              </Label>
+            <VBox prefHeight="200.0" prefWidth="100.0">
+               <children>
+                      <RadioButton mnemonicParsing="false" onAction="#onFastOption" selected="true" text="Fast Analysis">
+                          <toggleGroup>
+                              <ToggleGroup fx:id="optionsGroup" />
+                          </toggleGroup>
+                     <VBox.margin>
+                        <Insets left="5.0" top="5.0" />
+                     </VBox.margin>
+                     <padding>
+                        <Insets left="10.0" top="5.0" />
+                     </padding>
+                      </RadioButton>
+                      <RadioButton fx:id="optionFull" mnemonicParsing="false" onAction="#onFullOption" text="Full Analysis" toggleGroup="$optionsGroup">
+                     <VBox.margin>
+                        <Insets left="5.0" top="5.0" />
+                     </VBox.margin>
+                     <padding>
+                        <Insets left="10.0" top="5.0" />
+                     </padding>
+                      </RadioButton>
+               </children>
+            </VBox>
+            <HBox prefHeight="100.0" prefWidth="200.0">
+               <children>
+                  <CheckBox fx:id="nanoData" mnemonicParsing="false" onAction="#onNanoporeData" text="Nanopore data" />
+               </children>
+               <VBox.margin>
+                  <Insets left="5.0" />
+               </VBox.margin>
+               <padding>
+                  <Insets left="10.0" />
+               </padding>
+            </HBox>
+          </children>
+          <GridPane.margin>
+              <Insets top="10.0" />
+          </GridPane.margin>
+      </VBox>
+      <VBox prefHeight="200.0" prefWidth="100.0" GridPane.rowIndex="2">
+          <children>
+              <Label text="Advanced Options" textFill="#4390bc">
+                  <VBox.margin>
+                      <Insets left="5.0" top="5.0" />
+                  </VBox.margin>
+                  <padding>
+                      <Insets left="10.0" top="5.0" />
+                  </padding>
+                  <font>
+                      <Font name="System Bold" size="18.0" />
+                  </font>
+              </Label>
+              <HBox prefHeight="100.0" prefWidth="200.0">
+                  <VBox.margin>
+                      <Insets left="10.0" right="10.0" top="10.0" />
+                  </VBox.margin>
+                  <children>
+                      <Label text="E-Value">
+                          <HBox.margin>
+                              <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                          </HBox.margin>
+                      </Label>
+                      <Region prefHeight="28.0" prefWidth="42.0" />
+                      <TextField disable="true" prefHeight="25.0" prefWidth="64.0" promptText="1">
+                          <HBox.margin>
+                              <Insets />
+                          </HBox.margin>
+                      </TextField>
+                  </children>
+              </HBox>
+              <HBox prefHeight="100.0" prefWidth="200.0">
+                  <VBox.margin>
+                      <Insets bottom="10.0" left="10.0" right="10.0" />
+                  </VBox.margin>
+                  <children>
+                      <Label text="Threshold">
+                          <HBox.margin>
+                              <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                          </HBox.margin>
+                      </Label>
+                      <Region prefHeight="25.0" prefWidth="27.0" />
+                      <TextField disable="true" prefHeight="25.0" prefWidth="64.0" promptText="20" />
+                  </children>
+              </HBox>
+          </children>
+          <GridPane.margin>
+              <Insets top="10.0" />
+          </GridPane.margin>
+      </VBox>
+      <VBox alignment="TOP_CENTER" prefHeight="133.0" prefWidth="404.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+         <children>
+            <Region prefHeight="22.0" prefWidth="233.0" />
+            <Label alignment="CENTER" text="Email adress" textFill="#4390bc">
+               <font>
+                  <Font size="15.0" />
+               </font>
+            </Label>
+            <TextField fx:id="mailInput" disable="true" maxWidth="255.0" prefHeight="25.0" promptText="Enter email adress" />
+            <Region prefHeight="5.0" prefWidth="233.0" />
+            <Label text="Job name" textFill="#4390bc">
+               <font>
+                  <Font size="15.0" />
+               </font>
+            </Label>
+            <TextField fx:id="jobnameInput" disable="true" maxWidth="255.0" promptText="Enter Job name" />
+         </children>
+         <opaqueInsets>
+            <Insets />
+         </opaqueInsets>
+      </VBox>
+      <HBox alignment="CENTER" prefHeight="182.0" prefWidth="328.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+         <children>
+            <Button alignment="CENTER" mnemonicParsing="false" onAction="#onGoButton" prefHeight="74.0" prefWidth="138.0" text="Go!" textAlignment="CENTER">
+               <font>
+                  <Font size="20.0" />
+               </font>
+               <HBox.margin>
+                  <Insets top="10.0" />
+               </HBox.margin>
+            </Button>
+         </children>
+         <padding>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </padding>
+      </HBox>
+  </children>
+</GridPane>

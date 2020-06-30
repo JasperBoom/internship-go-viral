@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.control.*?>
+<?import java.lang.*?>
+<?import javafx.scene.layout.*?>
+
+<TabPane fx:id="resPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="800.0" stylesheets="@goViral2.css" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="PipelineResults.resultController">
+  <tabs>
+    <Tab fx:id="tabViral" closable="false" onSelectionChanged="#onVirTab" text="Full Viral Results">
+      <content>
+        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+               <children>
+                  <TableView fx:id="virTable" layoutX="31.0" layoutY="49.0" prefHeight="290.0" prefWidth="740.0" tableMenuButtonVisible="false">
+                    <columns>
+                      <TableColumn fx:id="virHits" editable="false" prefWidth="75.0" resizable="false" text="Hits" />
+                        <TableColumn fx:id="virQ" editable="false" prefWidth="75.0" resizable="false" text="Qscore" />
+                      <TableColumn fx:id="virOrg" editable="false" minWidth="-Infinity" prefWidth="600.0" resizable="false" text="Organism" />
+                    </columns>
+                  </TableView>
+                  <Text fill="#4390bc" layoutX="31.0" layoutY="31.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Full Viral Results">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                  </Text>
+               </children></AnchorPane>
+      </content>
+    </Tab>
+      <Tab fx:id="tabBacterial" closable="false" onSelectionChanged="#onBacTab" text="Full Bacterial Results">
+         <content>
+            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+               <children>
+                  <TableView fx:id="bacTable" layoutX="31.0" layoutY="49.0" prefHeight="290.0" prefWidth="740.0" tableMenuButtonVisible="false">
+                     <columns>
+                        <TableColumn fx:id="bacHits" editable="false" prefWidth="75.0" resizable="false" text="Hits" />
+                         <TableColumn fx:id="bacQ" editable="false" prefWidth="75.0" resizable="false" text="Qscore" />
+                        <TableColumn fx:id="bacOrg" editable="false" minWidth="-Infinity" prefWidth="664.0" resizable="false" text="Organism" />
+                     </columns>
+                  </TableView>
+                  <Text fill="#4390bc" layoutX="31.0" layoutY="31.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Full Bacterial Results">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                  </Text>
+               </children>
+            </AnchorPane>
+         </content>
+      </Tab>
+      <Tab fx:id="tabToptwenty" closable="false" onSelectionChanged="#onTopTab" text="Top 20 Viral Results">
+         <content>
+            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+               <children>
+                  <TableView fx:id="topTable" layoutX="31.0" layoutY="49.0" prefHeight="290.0" prefWidth="740.0">
+                     <columns>
+                        <TableColumn fx:id="topHits" editable="false" prefWidth="75.0" resizable="false" text="Hits" />
+                         <TableColumn fx:id="topQ" editable="false" prefWidth="75.0" resizable="false" text="Qscore" />
+                        <TableColumn fx:id="topOrg" editable="false" minWidth="-Infinity" prefWidth="664.0" resizable="false" text="Organism" />
+                     </columns>
+                  </TableView>
+                  <Text fill="#4390bc" layoutX="31.0" layoutY="31.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Top 20 Viral Results">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                  </Text>
+               </children>
+            </AnchorPane>
+         </content>
+      </Tab>
+      <Tab text="Info">
+        <content>
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+        </content>
+      </Tab>
+  </tabs>
+</TabPane>

@@ -1,1 +1,1 @@
-# go-viral
+# GO-viral
