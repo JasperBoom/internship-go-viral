@@ -1,0 +1,84 @@
+ .tab-pane {
+ -fx-background-insets: 0;
+ -fx-padding: 0;
+}
+
+.tab-pane .headers-region {
+    -fx-padding: 0;
+    -fx-background-insets: 0;
+}
+
+.tab-header-area {
+ -fx-padding: 0;
+ -fx-background-insets: 0;
+}
+
+.tab-header-background {
+    -fx-background-color: #4390bc;
+}
+
+.tab {
+    -fx-background-color: #68a7ca;
+    -fx-padding: 5px 10px 5px 10px;
+    -fx-background-radius: 0px;
+    -fx-focus-color: transparent;
+    -fx-font-size: 14px;
+}
+
+.tab:top {
+    -fx-background-insets: 0;
+}
+
+.tab:hover {
+    -fx-background-color: #b2d3e6;
+}
+
+.tab:selected {
+    -fx-background-color: #8dbdd8;
+}
+
+.tab Label {
+    -fx-text-fill: white;
+    -fx-focus-color: transparent;
+    -fx-font-weight: bold;
+}
+
+.tab-pane:focused > .tab-header-area > .headers-region > .tab:selected .focus-indicator {
+    -fx-border-color: transparent;
+    -fx-border-radius: 9 9 0 0, 8 8 0 0;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab {
+    /* if outer border should be 10 radius */
+    -fx-background-radius: 10 10 0 0, 9 9 0 0, 8 8 0 0;
+}
+
+.table-view .column-header-background{
+    -fx-background-color: #68a7ca;
+}
+
+.table-view .column-header-background .label{
+    -fx-background-color: transparent;
+    -fx-text-fill: #FFFFFF;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+}
+
+.table-view .table-cell{
+    -fx-text-fill: #000000;
+}
+
+.table-row-cell{
+    -fx-background-color: -fx-table-cell-border-color, #ffffff;
+    -fx-padding: 0.0em;
+}
+
+.button{
+    -fx-background-color: #4390bc;
+    -fx-border-radius: 10em;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
