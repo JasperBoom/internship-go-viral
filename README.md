@@ -1,6 +1,7 @@
 # The GO VIRAL pipeline
 A repository that contains files needed for or explains actions related to,
-the GO VIRAL pipeline.
+the GO VIRAL pipeline. This was a group project during the HBO course
+bio-informatics. The group consisted of Jeroen de Cler, Lyra Eken & Jasper Boom.
 
 ## Author(s)
 * [Jasper Boom](https://github.com/JasperBoom)
