@@ -1,25 +1,25 @@
-# Changelog
+# GO-VIRAL CHANGELOG
+## [Unreleased]
+### Development build
+#### Added
+- Isolated `GOViralPipeline` files from GitLab.
+- Update license information.
+- A Makefile with some helpfull commands.
 
+#### Changed
+- Reworked start-pipeline.sh to be more user-friendly.
+- Switched from using sun grid engine to SLURM for job scheduling.
+- Reworked the python scripts to be more modular and easier to read.
+- Deleted old `.idea` folder.
+- Major rework of the repository structure and files.
+
+#### Notes
+
+```text
+Copyright (C) 2025 Jasper Boom. All rights reserved.
+
+Proprietary and confidential. Unauthorized use, copying, modification,
+distribution, reverse engineering, disclosure, or creation of derivative
+works is strictly prohibited without prior written permission from
+Jasper Boom.
 ```
-GO VIRAL HSL project repository.
-Copyright (C) 2020 Jasper Boom
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU Affero General Public License as
-published by the Free Software Foundation, either version 3 of the
-License, or (at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-GNU Affero General Public License for more details.
-
-You should have received a copy of the GNU Affero General Public License
-along with this program. If not, see <https://www.gnu.org/licenses/>.
-
-Contact information: info@jboom.org.
-```
-
-## Develop
-+ Isolated `GOViralPipeline` files from GitLab.
-+ Update license information.
