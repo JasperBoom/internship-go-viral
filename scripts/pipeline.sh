@@ -1,10 +1,5 @@
 #!/usr/bin/bash
-# Copyright (C) 2025 Jasper Boom. All rights reserved.
-#
-# Proprietary and confidential. Unauthorized use, copying, modification,
-# distribution, reverse engineering, disclosure, or creation of derivative
-# works is strictly prohibited without prior written permission from
-# Jasper Boom.
+# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
 #SBATCH --job-name=ngs-viral-pipeline
 #SBATCH --cpus-per-task=8
@@ -79,7 +74,7 @@ print_usage() {
   echo "  -sr, --sr                   Skip results UI."
   echo
   echo "Example:"
-  echo "  bash start-pipeline.sh -f1 input1.fq -f2 input2.fq -n project"
+  echo "  sbatch pipeline.sh -f1 input1.fq -f2 input2.fq -n project"
   echo
 }
 
@@ -240,7 +235,8 @@ viral_blast() {
 run_pore_conversion() {
   if [[ "${PORE_DATA}" -eq 1 ]]; then
     echo "Executing pore data conversion"
-    poretools fastq "${INPUT_FILE_1}" > "${PROJECT_NAME}/TrimOutput01_paired.fq"
+    poretools fastq "${INPUT_FILE_1}" \
+      > "${PROJECT_NAME}/TrimOutput01_paired.fq"
   else
     echo "Skipping pore data conversion"
   fi
@@ -248,7 +244,7 @@ run_pore_conversion() {
 
 run_trimming() {
   if [[ "${PORE_DATA}" -eq 1 ]]; then
-    echo "Nanopore data is used, no trimming required"
+    echo "Using nanopore data; no trimming required"
     return
   fi
 
@@ -355,7 +351,9 @@ run_alignment() {
       > "${PROJECT_NAME}/Unaligned.fq"
   fi
 
-  fastq_to_fasta "${PROJECT_NAME}/Unaligned.fq" "${PROJECT_NAME}/TrimOutput.fasta"
+  fastq_to_fasta \
+    "${PROJECT_NAME}/Unaligned.fq" \
+    "${PROJECT_NAME}/TrimOutput.fasta"
   TOTAL_LENGTH="$(wc -l < "${PROJECT_NAME}/TrimOutput.fasta")"
 }
 
