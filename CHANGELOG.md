@@ -11,6 +11,8 @@
 - A standard licence notice in `.env-dev`.
 - Blackbook's `Makefile.common`, providing shared help, Docker listing,
   Black formatting, and Python cache-cleanup targets.
+- A cartoon logo in `img/go-viral.png`, shown below the root README title.
+- A README for the `img/` folder.
 
 #### Changed
 - Updated the licence information.

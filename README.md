@@ -1,4 +1,6 @@
 # GO-VIRAL
+<img src="./img/go-viral.png" alt="GO-VIRAL logo" width="300">
+
 This repository contains the files and documentation for the GO-VIRAL
 pipeline, created as a group project during the HBO bioinformatics course.
 
@@ -18,6 +20,8 @@ bash scripts/start-pipeline.sh
 - [CHANGELOG.md](CHANGELOG.md)
 - [LICENSE.md](LICENSE.md)
 - [TODO.md](TODO.md)
+- img/
+  - [README.md](img/README.md)
 - scripts/
   - [README.md](scripts/README.md)
 
