@@ -1,12 +1,7 @@
 # GO-VIRAL TODO
 ## Current
-- Build DJANGO application to replace old java based application.
+- Build a Django application to replace the old Java-based application.
 
-```text
-Copyright (C) 2025 Jasper Boom. All rights reserved.
+--------------------
 
-Proprietary and confidential. Unauthorized use, copying, modification,
-distribution, reverse engineering, disclosure, or creation of derivative
-works is strictly prohibited without prior written permission from
-Jasper Boom.
-```
+Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
