@@ -1,4 +1,4 @@
-# GO-VIRAL CHANGELOG
+# Internship GO-VIRAL CHANGELOG
 ## [Unreleased]
 ### Development build
 #### Added
@@ -9,9 +9,10 @@
 - A README for the `scripts/` folder.
 - A table of contents in the root README linking to all active Markdown files.
 - A standard licence notice in `.env-dev`.
-- Blackbook's `Makefile.common`, providing shared help, Docker listing,
+- Boom Blackbook's `Makefile.common`, providing shared help, Docker listing,
   Black formatting, and Python cache-cleanup targets.
-- A cartoon logo in `img/go-viral.png`, shown below the root README title.
+- A cartoon logo in `img/internship-go-viral.png`, shown below the root README
+  title.
 - A README for the `img/` folder.
 
 #### Changed
@@ -28,7 +29,7 @@
 - Replaced the Dutch README in `temp/` with an English description in the
   root README, and removed the author and citation sections.
 - Replaced the AGPL-3.0 licence with a proprietary licence.
-- Replaced the main licence with Blackbook's reusable version: updated the
+- Replaced the main licence with Boom Blackbook's reusable version: updated the
   years to 2025-2026, made ownership more specific, excluded third-party
   materials, and changed the contact address to `contact@boom.frl`.
 - Replaced full licence blocks with one-line notices referring to
@@ -43,7 +44,7 @@
   removing duplicated helpers and the old `version` target.
 - Moved the environment values to `.env-dev`, with `.env` as a relative
   symlink, and removed `VERSION`.
-- Matched the shared Black configuration and comments to Blackbook.
+- Matched the shared Black configuration and comments to Boom Blackbook.
 
 #### Notes
 - The `archive/` folder contains the original Java applications and was left

@@ -1,4 +1,4 @@
-# GO-VIRAL img
+# Internship GO-VIRAL img
 This folder contains image assets used by this repository, primarily for
 documentation and project branding.
 

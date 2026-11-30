@@ -1,4 +1,4 @@
-# GO-VIRAL TODO
+# Internship GO-VIRAL TODO
 ## Current
 - Build a Django application to replace the old Java-based application.
 

@@ -1,4 +1,4 @@
-# GO-VIRAL scripts
+# Internship GO-VIRAL scripts
 This folder contains the operational scripts that drive and support the
 GO-VIRAL workflow. The main execution path starts with `start-pipeline.sh`,
 which collects user input and submits the run to SLURM, and continues in

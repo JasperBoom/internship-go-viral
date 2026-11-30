@@ -1,5 +1,6 @@
-# GO-VIRAL
-<img src="./img/go-viral.png" alt="GO-VIRAL logo" width="300">
+# Internship GO-VIRAL
+<img src="./img/internship-go-viral.png" alt="Internship GO-VIRAL logo"
+     width="300">
 
 This repository contains the files and documentation for the GO-VIRAL
 pipeline, created as a group project during the HBO bioinformatics course.
