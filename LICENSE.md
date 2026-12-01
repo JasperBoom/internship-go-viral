@@ -1,4 +1,4 @@
-Copyright (C) 2025-2026 Jasper Boom. All rights reserved.
+Copyright (C) 2016-2026 Jasper Boom. All rights reserved.
 
 The term "Software" means original materials in the repository containing this
 notice that are created by Jasper Boom and owned or controlled by Jasper Boom.
@@ -62,10 +62,10 @@ For licensing enquiries, email contact@boom.frl.
 Standard Notices
 
 For text and Markdown documents:
-Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
+Copyright 2016-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
 For source code and commented configuration files:
-# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
+# Copyright 2016-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
 For HTML and XML documents:
-<!-- Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md. -->
+<!-- Copyright 2016-2026 Jasper Boom. All rights reserved. See LICENSE.md. -->

@@ -1,5 +1,5 @@
 #!/usr/bin/bash
-# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
+# Copyright 2016-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
 #SBATCH --job-name=ngs-viral-pipeline
 #SBATCH --cpus-per-task=8

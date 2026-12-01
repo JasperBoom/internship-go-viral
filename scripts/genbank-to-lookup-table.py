@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
+# Copyright 2016-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
 """
 Convert a GenBank GBFF file into an accession lookup table.

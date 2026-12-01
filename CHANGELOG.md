@@ -30,7 +30,7 @@
   root README, and removed the author and citation sections.
 - Replaced the AGPL-3.0 licence with a proprietary licence.
 - Replaced the main licence with Boom Blackbook's reusable version: updated the
-  years to 2025-2026, made ownership more specific, excluded third-party
+  years to 2016-2026, made ownership more specific, excluded third-party
   materials, and changed the contact address to `contact@boom.frl`.
 - Replaced full licence blocks with one-line notices referring to
   `LICENSE.md`. Markdown files show the notice below a separator line.
@@ -53,4 +53,4 @@
 
 --------------------
 
-Copyright 2025-2026 Jasper Boom. All rights reserved. See LICENSE.md.
+Copyright 2016-2026 Jasper Boom. All rights reserved. See LICENSE.md.
