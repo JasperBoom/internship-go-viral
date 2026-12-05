@@ -5,8 +5,6 @@
 This repository contains the files and documentation for the GO-VIRAL
 pipeline, created as a group project during the HBO bioinformatics course.
 
-The group consisted of Jeroen de Cler, Lyra Eken, and Jasper Boom.
-
 This pipeline is designed to identify viruses in human samples. It is built
 around a Bash-based backbone that orchestrates and executes the required
 analysis tools.
