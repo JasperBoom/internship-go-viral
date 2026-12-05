@@ -1,16 +1,9 @@
 # Internship GO-VIRAL scripts
-This folder contains the operational scripts that drive and support the
-GO-VIRAL workflow. The main execution path starts with `start-pipeline.sh`,
-which collects user input and submits the run to SLURM, and continues in
-`pipeline.sh`, where the analysis stages are executed. Together, these
-scripts form the runnable backbone of the pipeline in an HPC environment.
-
-In addition to orchestration, this folder includes helper utilities for
-preparing and transforming reference and result data.
-`genbank-to-lookup-table.py` converts GenBank data into a lookup table used
-by downstream steps, while `make-output-file.py` structures output data for
-reporting and interpretation. Both Python helpers are standalone utilities;
-`pipeline.sh` does not call them automatically.
+[start-pipeline.sh](start-pipeline.sh) collects user input and submits
+[pipeline.sh](pipeline.sh) to SLURM. Two standalone Python utilities handle
+data conversion: [genbank-to-lookup-table.py](genbank-to-lookup-table.py)
+builds a lookup table, and [make-output-file.py](make-output-file.py)
+formats results as JSON. The pipeline does not invoke either helper.
 
 ## Requirements And Paths
 - The launcher requires Bash and SLURM's `sbatch` command.
