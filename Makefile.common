@@ -4,7 +4,6 @@
 # Variables
 # -----------------------------
 SHELL := /bin/bash
-BLACK_PYTHON_VERSION ?= py38
 
 # -----------------------------
 # Helper targets

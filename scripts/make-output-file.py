@@ -22,7 +22,7 @@ Output:
     the first name in the taxonomy that ends in "viridae".
 
 Requirements:
-    Python 3.7 or newer; only the Python standard library.
+    Python 3.15 or newer; only the Python standard library.
 """
 
 from __future__ import annotations

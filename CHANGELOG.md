@@ -47,6 +47,11 @@
 - Rewrote the README files in a neutral, factual tone, described the
   `archive/` folder in the root README, and documented every script with a
   header and function descriptions.
+- Raised the stated minimum Python version of the Python helpers from 3.7 to
+  3.15. Moved the Black target version (`BLACK_PYTHON_VERSION`, now
+  `py315`) from `Makefile.common` to `.env-dev`, updated the pinned Black
+  image to 26.12.0, and let Black wrap the two file handles in
+  `genbank-to-lookup-table.py` in a parenthesised `with` statement.
 
 #### Notes
 - The `archive/` folder contains the original Java applications, which are

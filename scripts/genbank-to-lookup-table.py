@@ -17,7 +17,7 @@ Output:
     output is data/organismLookupTable; its folder must already exist.
 
 Requirements:
-    Python 3.7 or newer; only the Python standard library.
+    Python 3.15 or newer; only the Python standard library.
 """
 
 from __future__ import annotations
@@ -95,9 +95,10 @@ def convert_gbff_to_lookup(input_path: Path, output_path: Path) -> None:
     taxonomy_parts: list[str] = []
     read_phylogeny = False
 
-    with input_path.open("r", encoding="utf-8") as infile, output_path.open(
-        "w", encoding="utf-8"
-    ) as outfile:
+    with (
+        input_path.open("r", encoding="utf-8") as infile,
+        output_path.open("w", encoding="utf-8") as outfile,
+    ):
         for line in infile:
             # New record starts: flush previous record first.
             if line.startswith("LOCUS"):

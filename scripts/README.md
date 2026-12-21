@@ -26,7 +26,7 @@ BLAST table as one JSON record per accession.
 - The pipeline writes its results to a folder named after the project, and
   the count tables `topCountTable.txt`, `bacCountTable.txt` and
   `virCountTable.txt` to the working directory.
-- The Python helpers require Python 3.7 or newer and only use the standard
+- The Python helpers require Python 3.15 or newer and only use the standard
   library. `genbank-to-lookup-table.py` takes `--input-file` and
   `--output-file`; `make-output-file.py` takes `--input-file` and
   `--lookup-table` and prints to standard output. Their default lookup-table
