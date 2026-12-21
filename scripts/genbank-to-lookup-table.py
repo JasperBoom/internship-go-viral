@@ -2,10 +2,22 @@
 # Copyright 2016-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
 """
-Convert a GenBank GBFF file into an accession lookup table.
+Convert a GenBank flat file (GBFF) into the organism lookup table that the
+GO-VIRAL pipeline uses to name its viral BLAST hits.
 
-Output format (tab-separated):
-  accession<TAB>organism_name<TAB>taxonomy
+Usage:
+    python3 genbank-to-lookup-table.py [--input-file FILE] [--output-file FILE]
+
+Input:
+    A GenBank GBFF file, by default data/viral.1.genomic.gbff.
+
+Output:
+    A tab-separated table with one line per record: the LOCUS name
+    (accession), the organism name and the taxonomic lineage. The default
+    output is data/organismLookupTable; its folder must already exist.
+
+Requirements:
+    Python 3.7 or newer; only the Python standard library.
 """
 
 from __future__ import annotations
@@ -21,7 +33,10 @@ ORGANISM_RE = re.compile(r"^\s+ORGANISM\s+(.*)")
 
 def parse_args() -> argparse.Namespace:
     """
-    Parse command-line arguments.
+    Parse the command-line arguments.
+
+    Returns:
+        The parsed arguments, with input_file and output_file.
     """
     parser = argparse.ArgumentParser(
         description="Convert GenBank GBFF to organism lookup table."
@@ -46,7 +61,14 @@ def write_record(
     taxonomy_parts: list[str],
 ) -> None:
     """
-    Write one parsed record if an accession is available.
+    Write one lookup table line, unless the record has no accession.
+
+    Args:
+        outfile: The open lookup table.
+        accession: The LOCUS name of the record.
+        organism: The organism name from the ORGANISM line.
+        taxonomy_parts: The lineage lines below the ORGANISM line. They are
+            joined with spaces.
     """
     if not accession:
         return
@@ -59,7 +81,14 @@ def write_record(
 
 def convert_gbff_to_lookup(input_path: Path, output_path: Path) -> None:
     """
-    Read GBFF and write lookup table rows.
+    Read a GBFF file and write one lookup table line per record.
+
+    The lineage is read from the lines between ORGANISM and the first
+    REFERENCE line of a record.
+
+    Args:
+        input_path: The GBFF file to read.
+        output_path: The lookup table to write.
     """
     accession = ""
     organism = ""
@@ -105,7 +134,7 @@ def convert_gbff_to_lookup(input_path: Path, output_path: Path) -> None:
 
 def main() -> None:
     """
-    Program entry point.
+    Parse the arguments and convert the GBFF file.
     """
     args = parse_args()
     convert_gbff_to_lookup(Path(args.input_file), Path(args.output_file))

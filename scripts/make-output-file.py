@@ -2,7 +2,27 @@
 # Copyright 2016-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
 """
-Create grouped JSON output from a sorted viral hit file.
+Group the hits of a sorted viral BLAST table by accession and print every
+group as a JSON record with the virus name, family and taxonomy from the
+GO-VIRAL organism lookup table.
+
+Usage:
+    python3 make-output-file.py [--input-file FILE] [--lookup-table FILE]
+
+Input:
+    --input-file: a tab-separated BLAST table (output format 6) sorted on
+    the subject accession in the second column, by default tmp/outSorted.
+    pipeline.sh writes this layout as ViralBlastSorted<suffix>.txt.
+    --lookup-table: the table from genbank-to-lookup-table.py, by default
+    databases/viral/organismLookupTable.
+
+Output:
+    One JSON line per accession on standard output:
+    [[accession, virus name, family, taxonomy], [hit lines]]. The family is
+    the first name in the taxonomy that ends in "viridae".
+
+Requirements:
+    Python 3.7 or newer; only the Python standard library.
 """
 
 from __future__ import annotations
@@ -18,7 +38,10 @@ VIRIDAE_PATTERN = re.compile(r"\S*viridae", re.IGNORECASE)
 
 def parse_args() -> argparse.Namespace:
     """
-    Parse command-line arguments.
+    Parse the command-line arguments.
+
+    Returns:
+        The parsed arguments, with input_file and lookup_table.
     """
     parser = argparse.ArgumentParser(
         description=(
@@ -41,12 +64,17 @@ def parse_args() -> argparse.Namespace:
 
 def load_lookup_table(path: Path) -> Dict[str, Tuple[str, str]]:
     """
-    Load accession lookup table.
+    Read the accession lookup table.
 
-    Expected tab-separated columns:
-    0: accession
-    1: virus name
-    2: taxonomy
+    Empty lines and lines with fewer than three columns are skipped.
+
+    Args:
+        path: The tab-separated lookup table with the columns accession,
+            virus name and taxonomy.
+
+    Returns:
+        A dictionary that maps every accession to a (virus name, taxonomy)
+        tuple.
     """
     lookup: Dict[str, Tuple[str, str]] = {}
 
@@ -70,9 +98,17 @@ def load_lookup_table(path: Path) -> Dict[str, Tuple[str, str]]:
 
 def group_lines_by_accession(path: Path) -> Iterator[List[str]]:
     """
-    Group consecutive lines by accession from column index 1.
+    Yield the consecutive lines that share the accession in the second
+    column.
 
-    The input is assumed to be pre-sorted by accession.
+    The input must be sorted on that column. Empty lines and lines with
+    fewer than two columns are skipped.
+
+    Args:
+        path: The sorted, tab-separated hit file.
+
+    Yields:
+        A list with the lines of one accession.
     """
     current_accession = ""
     current_group: List[str] = []
@@ -105,7 +141,15 @@ def build_payload(
     lookup: Dict[str, Tuple[str, str]],
 ) -> List[List[str] | List[str]]:
     """
-    Build the output payload for one accession group.
+    Build the JSON record for one accession group.
+
+    Args:
+        virus_data: The hit lines of one accession.
+        lookup: The lookup table from load_lookup_table().
+
+    Returns:
+        A list with [accession, virus name, family, taxonomy] and the hit
+        lines. Accessions that are not in the lookup table get empty names.
     """
     first_fields = virus_data[0].split("\t")
     accession = first_fields[1] if len(first_fields) > 1 else ""
@@ -120,7 +164,7 @@ def build_payload(
 
 def main() -> None:
     """
-    Entry point.
+    Parse the arguments and print one JSON record per accession group.
     """
     args = parse_args()
     input_path = Path(args.input_file)

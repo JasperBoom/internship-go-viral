@@ -1,6 +1,24 @@
 #!/usr/bin/bash
 # Copyright 2016-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
+# Ask for two paired-end read files and a project name, and submit
+# pipeline.sh to SLURM for the GO-VIRAL project.
+#
+# Usage:
+#     bash start-pipeline.sh [-h]
+#
+# Input:
+#     Interactive prompts for the two read files (paths relative to the
+#     working directory) and a project name of letters and digits only.
+#
+# Output:
+#     Prints the files in the working directory and submits pipeline.sh
+#     with sbatch. See pipeline.sh for the results it writes.
+#
+# Requirements:
+#     Bash, SLURM (sbatch) and pipeline.sh in the same folder as this
+#     script.
+
 #SBATCH --job-name=ngs-viral-pipeline
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=2G
@@ -17,8 +35,8 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PIPELINE_SCRIPT="${SCRIPT_DIR}/pipeline.sh"
 
+# Print the help text.
 print_help() {
-  # Show usage/help text and exit successfully.
   echo
   echo "start-pipeline.sh checks the working directory files before running"
   echo "the pipeline. It then calls ${PIPELINE_SCRIPT}."
@@ -31,8 +49,9 @@ print_help() {
   echo
 }
 
+# List the files in the working directory, so the read files can be
+# chosen from them.
 show_workdir_files() {
-  # Display files in the current working directory for user context.
   echo
   echo "The following files are in the working directory:"
   echo
@@ -40,6 +59,9 @@ show_workdir_files() {
   echo
 }
 
+# Ask for the two read files and the project name, and store them in
+# input_file_one, input_file_two and project_name. Stop if a file does not
+# exist or the name has characters other than letters and digits.
 prompt_for_inputs() {
   # Ask for paired-end input file names.
   echo -n "Name of file 1/2 of paired-end reads: "
@@ -65,6 +87,7 @@ prompt_for_inputs() {
   fi
 }
 
+# Stop if pipeline.sh is missing or sbatch is not available.
 check_requirements() {
   # Ensure required pipeline script exists.
   if [[ ! -f "${PIPELINE_SCRIPT}" ]]; then
@@ -80,8 +103,8 @@ check_requirements() {
   fi
 }
 
+# Submit pipeline.sh to SLURM with the read files and project name.
 submit_pipeline_job() {
-  # Submit the pipeline with user-provided arguments.
   sbatch \
     --export=ALL \
     "${PIPELINE_SCRIPT}" \
@@ -90,6 +113,11 @@ submit_pipeline_job() {
       -n "${project_name}"
 }
 
+# Print the help for -h, --h, -help or --help; otherwise list the files,
+# ask for the input, check the requirements and submit the job.
+#
+# Args:
+#     $1: An optional help option.
 main() {
   # Handle help options.
   case "${1:-}" in

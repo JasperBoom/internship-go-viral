@@ -1,6 +1,34 @@
 #!/usr/bin/bash
 # Copyright 2016-2026 Jasper Boom. All rights reserved. See LICENSE.md.
 
+# Identify viruses in paired-end or nanopore reads for the GO-VIRAL project:
+# trim the reads, remove human reads, and search the remaining reads against
+# viral and bacterial BLAST databases.
+#
+# Usage:
+#     sbatch pipeline.sh -f1 FILE -f2 FILE -n NAME [-st] [-sa] [-sb] [-sv]
+#         [-sfd] [-pd] [-sr]
+#     bash pipeline.sh -h
+#
+# Input:
+#     -f1, -f2: the paired-end FASTQ files. With -pd, -f1 is the nanopore
+#     input for poretools, and -f2 must still name an existing file.
+#     -n: the project name (letters and digits only).
+#     The tool paths, the hg38 Bowtie2 index, the BLAST databases, the
+#     organism lookup table and PipelineResults.jar are set at the top of
+#     this script. Relative paths are resolved from the working directory.
+#
+# Output:
+#     A folder named after the project with the trimmed and unaligned reads,
+#     the Bowtie2 alignment and the BLAST results and hit summaries. The
+#     count tables topCountTable.txt, bacCountTable.txt and virCountTable.txt
+#     are written to the working directory and shown with
+#     PipelineResults.jar at the end of the run.
+#
+# Requirements:
+#     SLURM, BLAST+, Java, Trimmomatic 0.32, Bowtie2 and, for nanopore
+#     data, poretools.
+
 #SBATCH --job-name=ngs-viral-pipeline
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=2G
@@ -46,16 +74,21 @@ TOP_COUNT_TABLE="topCountTable.txt"
 BAC_COUNT_TABLE="bacCountTable.txt"
 VIR_COUNT_TABLE="virCountTable.txt"
 
-# Generic helpers.
+# Print an error message and stop the script.
+#
+# Args:
+#     $*: The error message.
 die() {
   echo "Error: $*" >&2
   exit 1
 }
 
+# Print the current date and time between the pipeline steps.
 log_time() {
   date
 }
 
+# Print the options and an example command.
 print_usage() {
   echo
   echo "NGSViralPipeline identifies viruses in sequence data."
@@ -78,7 +111,11 @@ print_usage() {
   echo
 }
 
-# Convert a FASTQ file to FASTA format.
+# Convert a FASTQ file to FASTA by keeping the header and sequence lines.
+#
+# Args:
+#     $1: The FASTQ file.
+#     $2: The FASTA file to write.
 fastq_to_fasta() {
   local input_fastq="$1"
   local output_fasta="$2"
@@ -86,7 +123,11 @@ fastq_to_fasta() {
   sed -n '1~4s/^@/>/p;2~4p' "${input_fastq}" > "${output_fasta}"
 }
 
-# Argument parsing and validation.
+# Read the command-line options into the global settings. Without options,
+# print the help and exit with status 1.
+#
+# Args:
+#     $@: The command-line options.
 parse_args() {
   # Show usage when no options are provided.
   if [[ $# -eq 0 ]]; then
@@ -145,6 +186,8 @@ parse_args() {
   done
 }
 
+# Check the required options and stop if an input file, tool, database,
+# the lookup table or PipelineResults.jar is missing.
 validate_inputs() {
   # Ensure required values are provided.
   [[ -n "${PROJECT_NAME}" ]] || die "Project name is required."
@@ -171,6 +214,7 @@ validate_inputs() {
   [[ -f "${RESULTS_JAR}" ]] || die "Results JAR not found."
 }
 
+# Create the project folder.
 init_project_dir() {
   # Stop if output folder already exists to prevent accidental overwrite.
   [[ ! -e "${PROJECT_NAME}" ]] || \
@@ -178,7 +222,19 @@ init_project_dir() {
   mkdir "${PROJECT_NAME}"
 }
 
-# Run viral BLAST and generate summary files.
+# Split the reads into chunks, search them in parallel against a viral BLAST
+# database and summarise the hits per accession with the organism names from
+# the lookup table.
+#
+# Args:
+#     $1: The FASTA file to search.
+#     $2: The BLAST database.
+#     $3: The suffix for the output file names.
+#
+# Outputs:
+#     Writes ViralBlast<suffix>.txt, hits<suffix>.txt,
+#     ViralBlastSummary<suffix>.txt and ViralBlastSorted<suffix>.txt to the
+#     project folder.
 viral_blast() {
   local reads_file="$1"
   local blast_db="$2"
@@ -232,6 +288,10 @@ viral_blast() {
     > "${PROJECT_NAME}/ViralBlastSorted${suffix}.txt"
 }
 
+# Convert the nanopore input to FASTQ with poretools when -pd is set.
+#
+# Outputs:
+#     Writes TrimOutput01_paired.fq to the project folder.
 run_pore_conversion() {
   if [[ "${PORE_DATA}" -eq 1 ]]; then
     echo "Executing pore data conversion"
@@ -242,6 +302,12 @@ run_pore_conversion() {
   fi
 }
 
+# Trim the paired-end reads with Trimmomatic, or copy them unchanged with
+# -st. Nanopore data is not trimmed.
+#
+# Outputs:
+#     Writes TrimOutput01_paired.fq and TrimOutput02_paired.fq (and the
+#     unpaired reads after trimming) to the project folder.
 run_trimming() {
   if [[ "${PORE_DATA}" -eq 1 ]]; then
     echo "Using nanopore data; no trimming required"
@@ -270,6 +336,12 @@ run_trimming() {
     MINLEN:36
 }
 
+# Search the reads against the top 20 viral database before the human reads
+# are removed, unless -sfd is set.
+#
+# Outputs:
+#     Writes TrimOutput.fasta and the BLAST results to the project folder,
+#     and topCountTable.txt to the working directory.
 run_fast_detection() {
   if [[ "${SKIP_FAST_DETECTION}" -eq 1 ]]; then
     echo "Skipping fast detection"
@@ -299,6 +371,12 @@ run_fast_detection() {
   TOTAL_LENGTH="$(wc -l < "${PROJECT_NAME}/TrimOutput.fasta")"
 }
 
+# Align the reads to hg38 with Bowtie2 and keep the reads that do not
+# align. With -sa, convert the trimmed reads to FASTA without alignment.
+#
+# Outputs:
+#     Writes TrimOutput.fasta, and after alignment samfile.sam and the
+#     Unaligned*.fq files, to the project folder.
 run_alignment() {
   if [[ "${PORE_DATA}" -eq 1 && "${SKIP_ALIGN}" -eq 1 ]]; then
     echo "Skipping nanopore data alignment"
@@ -357,6 +435,12 @@ run_alignment() {
   TOTAL_LENGTH="$(wc -l < "${PROJECT_NAME}/TrimOutput.fasta")"
 }
 
+# Search the reads against the bacterial (SILVA) database and count the
+# bacterial hits, unless -sb is set.
+#
+# Outputs:
+#     Writes BacterialBlast.txt and BactCount.txt to the project folder,
+#     and bacCountTable.txt to the working directory.
 run_bacterial_detection() {
   if [[ "${SKIP_BACTERIAL}" -eq 1 ]]; then
     echo "Skipping bacterial detection"
@@ -385,6 +469,11 @@ run_bacterial_detection() {
     > "${BAC_COUNT_TABLE}"
 }
 
+# Search the reads against the full viral database, unless -sv is set.
+#
+# Outputs:
+#     Writes the BLAST results to the project folder and virCountTable.txt
+#     to the working directory.
 run_viral_detection() {
   if [[ "${SKIP_VIRAL}" -eq 1 ]]; then
     echo "Skipping viral detection"
@@ -400,6 +489,7 @@ run_viral_detection() {
     > "${VIR_COUNT_TABLE}"
 }
 
+# Show the count tables with PipelineResults.jar, unless -sr is set.
 run_result_ui() {
   if [[ "${SKIP_RESULT_UI}" -eq 1 ]]; then
     echo "Skipping UI result screen"
@@ -413,7 +503,10 @@ run_result_ui() {
     "${TOP_COUNT_TABLE}"
 }
 
-# Main pipeline orchestration.
+# Run the pipeline steps in order and print the time before every step.
+#
+# Args:
+#     $@: The command-line options.
 main() {
   parse_args "$@"
   validate_inputs
