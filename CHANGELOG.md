@@ -44,10 +44,13 @@
 - Moved the environment values to `.env-dev`, with `.env` as a relative
   symlink, and removed `VERSION`.
 - Updated the Black formatter settings and their comments in `.env-dev`.
+- Rewrote the README files in a neutral, factual tone, described the
+  `archive/` folder in the root README, and documented every script with a
+  header and function descriptions.
 
 #### Notes
-- The `archive/` folder contains the original Java applications and was left
-  unchanged by this cleanup. A Django application will replace them; see
+- The `archive/` folder contains the original Java applications, which are
+  kept unchanged. A Django application will replace them; see
   [TODO.md](TODO.md).
 
 --------------------
